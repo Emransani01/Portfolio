@@ -68,10 +68,10 @@ function validate(values: FormValues): FormErrors {
 }
 
 function fieldClasses(hasError: boolean) {
-  return `w-full rounded-xl border bg-slate-900 px-4 py-3 text-slate-100 placeholder:text-slate-400 transition-colors ${
+  return `w-full rounded-xl border bg-input px-4 py-3 text-strong placeholder:text-muted transition-colors ${
     hasError
-      ? "border-red-500/70 focus:border-red-400"
-      : "border-slate-700 focus:border-cyan-500"
+      ? "border-danger-border focus:border-danger"
+      : "border-line-strong focus:border-accent"
   }`;
 }
 
@@ -177,13 +177,13 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-slate-700/60 bg-slate-800/50 p-6 sm:p-8"
+      className="space-y-5 rounded-2xl border border-line bg-card p-6 sm:p-8"
     >
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="name"
-            className="mb-2 block text-sm font-medium text-slate-300"
+            className="mb-2 block text-sm font-medium text-body"
           >
             Your Name
           </label>
@@ -202,7 +202,7 @@ export default function ContactForm() {
             className={fieldClasses(Boolean(errors.name))}
           />
           {errors.name ? (
-            <p id="name-error" className="mt-1.5 text-xs text-red-400">
+            <p id="name-error" className="mt-1.5 text-xs text-danger">
               {errors.name}
             </p>
           ) : null}
@@ -211,7 +211,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block text-sm font-medium text-slate-300"
+            className="mb-2 block text-sm font-medium text-body"
           >
             Your Email
           </label>
@@ -230,7 +230,7 @@ export default function ContactForm() {
             className={fieldClasses(Boolean(errors.email))}
           />
           {errors.email ? (
-            <p id="email-error" className="mt-1.5 text-xs text-red-400">
+            <p id="email-error" className="mt-1.5 text-xs text-danger">
               {errors.email}
             </p>
           ) : null}
@@ -240,7 +240,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="subject"
-          className="mb-2 block text-sm font-medium text-slate-300"
+          className="mb-2 block text-sm font-medium text-body"
         >
           Subject
         </label>
@@ -258,7 +258,7 @@ export default function ContactForm() {
           className={fieldClasses(Boolean(errors.subject))}
         />
         {errors.subject ? (
-          <p id="subject-error" className="mt-1.5 text-xs text-red-400">
+          <p id="subject-error" className="mt-1.5 text-xs text-danger">
             {errors.subject}
           </p>
         ) : null}
@@ -267,7 +267,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className="mb-2 block text-sm font-medium text-slate-300"
+          className="mb-2 block text-sm font-medium text-body"
         >
           Message
         </label>
@@ -285,7 +285,7 @@ export default function ContactForm() {
           className={fieldClasses(Boolean(errors.message))}
         />
         {errors.message ? (
-          <p id="message-error" className="mt-1.5 text-xs text-red-400">
+          <p id="message-error" className="mt-1.5 text-xs text-danger">
             {errors.message}
           </p>
         ) : null}
@@ -313,7 +313,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 py-3.5 font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 font-bold text-on-accent shadow-lg shadow-accent/20 transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting" ? (
           <>
@@ -337,8 +337,8 @@ export default function ContactForm() {
           aria-live={status === "error" ? "assertive" : "polite"}
           className={`rounded-lg border p-3 text-sm ${
             status === "error"
-              ? "border-red-800 bg-red-950/50 text-red-300"
-              : "border-emerald-800 bg-emerald-950/50 text-emerald-300"
+              ? "border-danger-border bg-danger-soft text-danger"
+              : "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
           }`}
         >
           <p>{feedback}</p>
@@ -346,7 +346,7 @@ export default function ContactForm() {
             <p className="mt-3">
               <a
                 href={mailtoHref}
-                className="font-semibold underline underline-offset-2 hover:text-red-200"
+                className="font-semibold underline underline-offset-2 hover:opacity-80"
               >
                 Send these details as an email instead
               </a>
@@ -355,11 +355,11 @@ export default function ContactForm() {
         </div>
       ) : null}
 
-      <p className="text-xs leading-relaxed text-slate-400">
+      <p className="text-xs leading-relaxed text-muted">
         Prefer email? You can reach me directly at{" "}
         <a
           href="mailto:emransani01@gmail.com"
-          className="font-medium text-cyan-400 hover:text-cyan-300"
+          className="font-medium text-accent-text hover:text-accent-hover"
         >
           emransani01@gmail.com
         </a>

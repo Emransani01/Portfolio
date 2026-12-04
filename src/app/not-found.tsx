@@ -20,16 +20,16 @@ export default function NotFound() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex min-h-screen items-center bg-dark-bg px-4 pt-24 pb-20 focus:outline-none sm:px-6 lg:px-8"
+        className="flex min-h-screen items-center bg-page px-4 pt-24 pb-20 focus:outline-none sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-xl text-center">
-          <p className="text-sm font-semibold tracking-[0.2em] text-cyan-400 uppercase">
+          <p className="text-sm font-semibold tracking-[0.2em] text-accent-text uppercase">
             Error 404
           </p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-strong sm:text-5xl">
             Page not found
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-400">
+          <p className="mt-4 text-base leading-relaxed text-muted">
             The page you&apos;re looking for doesn&apos;t exist or may have
             moved. You can head back home or jump straight to my projects.
           </p>
@@ -37,14 +37,14 @@ export default function NotFound() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-colors hover:bg-cyan-400"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-on-accent shadow-lg shadow-accent/20 transition-colors hover:bg-accent-hover"
             >
               <ArrowLeft size={16} aria-hidden="true" />
               Back to home
             </Link>
             <Link
               href="/#projects"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-500/50 hover:bg-slate-800 hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-card-strong px-5 py-3 text-sm font-semibold text-body transition-colors hover:border-accent hover:bg-card-hover hover:text-strong"
             >
               <FolderOpen size={16} aria-hidden="true" />
               View projects

@@ -3,18 +3,16 @@ import { projectsData } from "@/data/projectsData";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
+  // No lastModified: every build would otherwise claim that all pages changed
+  // at build time, which is not a reliable signal for search engines.
   return [
     {
       url: siteUrl,
-      lastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
     ...projectsData.map((project) => ({
       url: `${siteUrl}/project/${project.id}`,
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

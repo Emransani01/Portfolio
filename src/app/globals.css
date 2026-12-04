@@ -1,14 +1,137 @@
 @import "tailwindcss";
 
-@theme {
+/* Theme switching is driven by data-theme on <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Light theme (default before the inline init script runs). */
+:root {
+  color-scheme: light;
+
+  --theme-page: #f8fafc;
+  --theme-band: #f1f5f9;
+  --theme-card: #ffffff;
+  --theme-card-strong: #f1f5f9;
+  --theme-card-hover: #e2e8f0;
+  --theme-elevated: #ffffff;
+  --theme-footer: #ffffff;
+  --theme-header: rgb(255 255 255 / 0.85);
+  --theme-header-solid: #ffffff;
+  --theme-overlay: rgb(15 23 42 / 0.45);
+
+  --theme-strong: #0f172a;
+  --theme-body: #334155;
+  --theme-muted: #475569;
+
+  --theme-line: #e2e8f0;
+  --theme-line-strong: #cbd5e1;
+
+  --theme-accent: #06b6d4;
+  --theme-accent-hover: #0891b2;
+  --theme-accent-text: #0e7490;
+  --theme-accent-soft: #ecfeff;
+  --theme-accent-soft-border: #a5f3fc;
+  --theme-accent-soft-text: #155e75;
+  --theme-on-accent: #020617;
+
+  --theme-input: #ffffff;
+  --theme-ring: #0e7490;
+
+  --theme-danger: #b91c1c;
+  --theme-danger-soft: #fef2f2;
+  --theme-danger-border: #fecaca;
+
+  --theme-scroll-thumb: #cbd5e1;
+  --theme-gradient-from: #0e7490;
+  --theme-gradient-to: #2563eb;
+}
+
+/* Dark theme preserves the original cyan-on-navy design. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-page: #0b1120;
+  --theme-band: #0d1526;
+  --theme-card: #151f31;
+  --theme-card-strong: #182335;
+  --theme-card-hover: #1e293b;
+  --theme-elevated: #0f172a;
+  --theme-footer: #020617;
+  --theme-header: rgb(2 6 23 / 0.85);
+  --theme-header-solid: #020617;
+  --theme-overlay: rgb(2 6 23 / 0.8);
+
+  --theme-strong: #ffffff;
+  --theme-body: #cbd5e1;
+  --theme-muted: #94a3b8;
+
+  --theme-line: #2b3648;
+  --theme-line-strong: #3b4a61;
+
+  --theme-accent: #06b6d4;
+  --theme-accent-hover: #22d3ee;
+  --theme-accent-text: #22d3ee;
+  --theme-accent-soft: rgb(6 182 212 / 0.1);
+  --theme-accent-soft-border: rgb(6 182 212 / 0.35);
+  --theme-accent-soft-text: #67e8f9;
+  --theme-on-accent: #020617;
+
+  --theme-input: #0f172a;
+  --theme-ring: #22d3ee;
+
+  --theme-danger: #f87171;
+  --theme-danger-soft: rgb(69 10 10 / 0.5);
+  --theme-danger-border: #991b1b;
+
+  --theme-scroll-thumb: #334155;
+  --theme-gradient-from: #22d3ee;
+  --theme-gradient-to: #60a5fa;
+}
+
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --color-dark-bg: #0b1120;
+  /* Surfaces */
+  --color-page: var(--theme-page);
+  --color-band: var(--theme-band);
+  --color-card: var(--theme-card);
+  --color-card-strong: var(--theme-card-strong);
+  --color-card-hover: var(--theme-card-hover);
+  --color-elevated: var(--theme-elevated);
+  --color-footer: var(--theme-footer);
+  --color-header: var(--theme-header);
+  --color-header-solid: var(--theme-header-solid);
+  --color-overlay: var(--theme-overlay);
+
+  /* Text */
+  --color-strong: var(--theme-strong);
+  --color-body: var(--theme-body);
+  --color-muted: var(--theme-muted);
+
+  /* Borders */
+  --color-line: var(--theme-line);
+  --color-line-strong: var(--theme-line-strong);
+
+  /* Accent */
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-text: var(--theme-accent-text);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-soft-border: var(--theme-accent-soft-border);
+  --color-accent-soft-text: var(--theme-accent-soft-text);
+  --color-on-accent: var(--theme-on-accent);
+
+  /* Forms and feedback */
+  --color-input: var(--theme-input);
+  --color-ring: var(--theme-ring);
+  --color-danger: var(--theme-danger);
+  --color-danger-soft: var(--theme-danger-soft);
+  --color-danger-border: var(--theme-danger-border);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--theme-page);
   }
 
   body {
@@ -21,8 +144,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan-400);
+    outline: 2px solid var(--theme-ring);
     outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--theme-accent);
+    color: var(--theme-on-accent);
   }
 
   ::-webkit-scrollbar {
@@ -30,16 +158,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0b1120;
+    background: var(--theme-page);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: var(--theme-scroll-thumb);
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #06b6d4;
+    background: var(--theme-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -58,7 +186,11 @@
 }
 
 @utility gradient-text {
-  background-image: linear-gradient(135deg, #22d3ee 0%, #60a5fa 100%);
+  background-image: linear-gradient(
+    135deg,
+    var(--theme-gradient-from) 0%,
+    var(--theme-gradient-to) 100%
+  );
   background-clip: text;
   color: transparent;
 }

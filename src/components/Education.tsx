@@ -15,12 +15,11 @@ const education: TimelineItem[] = [
     title: "Diploma in Mechanical Engineering ",
     subtitle: "City Polytechnic Institute, Khulna. ",
     detail: "Major in Software Development & Data Structures.",
-    current: true,
   },
   {
     period: "2010 - 2011",
     title: "Secondary School Certificate (SSC) ",
-    subtitle: "Science Group | GPA: 5.00 / 4.34",
+    subtitle: "Science Group | GPA: 4.44 / 5.00",
     detail: "Sha-eedSohrawardi High School,Khulna ",
   },
 ];
@@ -54,34 +53,35 @@ function Timeline({
 }) {
   return (
     <div className="space-y-6">
-      <h3 className="flex items-center gap-3 text-2xl font-bold text-white">
-        <Icon className="text-cyan-400" size={24} />
+      <h3 className="flex items-center gap-3 text-2xl font-bold text-strong">
+        <Icon className="text-accent-text" size={24} aria-hidden="true" />
         {title}
       </h3>
 
-      <div className="ml-2 space-y-6 border-l-2 border-slate-700 pl-6">
+      <div className="ml-2 space-y-6 border-l-2 border-line-strong pl-6">
         {items.map((item) => (
           <div key={item.title} className="group relative">
             <div
-              className={`absolute top-1.5 -left-[31px] h-4 w-4 rounded-full border-4 border-slate-900 transition-colors ${
+              aria-hidden="true"
+              className={`absolute top-1.5 -left-[31px] h-4 w-4 rounded-full border-4 border-band transition-colors ${
                 item.current
-                  ? "bg-cyan-400"
-                  : "bg-slate-600 group-hover:bg-cyan-400"
+                  ? "bg-accent"
+                  : "bg-slate-400 group-hover:bg-accent dark:bg-slate-600"
               }`}
             />
             <span
               className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${
                 item.current
-                  ? "border-cyan-800 bg-cyan-950 text-cyan-400"
-                  : "border-transparent bg-slate-800 text-slate-300"
+                  ? "border-accent-soft-border bg-accent-soft text-accent-soft-text"
+                  : "border-transparent bg-card-strong text-body"
               }`}
             >
               {item.period}
             </span>
-            <h4 className="mt-2 text-xl font-bold text-white">{item.title}</h4>
-            <p className="text-sm text-slate-400">{item.subtitle}</p>
+            <h4 className="mt-2 text-xl font-bold text-strong">{item.title}</h4>
+            <p className="text-sm text-muted">{item.subtitle}</p>
             {item.detail ? (
-              <p className="mt-1 text-sm text-slate-300">{item.detail}</p>
+              <p className="mt-1 text-sm text-body">{item.detail}</p>
             ) : null}
           </div>
         ))}
@@ -94,7 +94,7 @@ export default function Education() {
   return (
     <section
       id="qualification"
-      className="border-y border-slate-800/80 bg-slate-900/50 py-20 sm:py-24"
+      className="border-y border-line bg-band py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

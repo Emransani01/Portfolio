@@ -23,6 +23,36 @@ export default function Projects() {
 
     focusable?.[0]?.focus();
 
+    // Hide the rest of the page from assistive technology and make it
+    // non-interactive while the modal is open. Every sibling along the
+    // modal's ancestor chain is covered, so the modal itself stays active.
+    const hiddenBackground: {
+      element: HTMLElement;
+      wasInert: boolean;
+      ariaHidden: string | null;
+    }[] = [];
+
+    let branch: HTMLElement | null = dialog;
+
+    while (branch && branch !== document.body) {
+      const parent = branch.parentElement;
+      if (!parent) break;
+
+      for (const sibling of Array.from(parent.children)) {
+        if (sibling === branch || !(sibling instanceof HTMLElement)) continue;
+
+        hiddenBackground.push({
+          element: sibling,
+          wasInert: sibling.hasAttribute("inert"),
+          ariaHidden: sibling.getAttribute("aria-hidden"),
+        });
+        sibling.setAttribute("inert", "");
+        sibling.setAttribute("aria-hidden", "true");
+      }
+
+      branch = parent;
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveProject(null);
@@ -52,12 +82,23 @@ export default function Projects() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+
+      for (const { element, wasInert, ariaHidden } of hiddenBackground) {
+        if (!wasInert) element.removeAttribute("inert");
+
+        if (ariaHidden === null) {
+          element.removeAttribute("aria-hidden");
+        } else {
+          element.setAttribute("aria-hidden", ariaHidden);
+        }
+      }
+
       previouslyFocused?.focus();
     };
   }, [activeProject]);
 
   return (
-    <section id="projects" className="bg-dark-bg py-20 sm:py-24">
+    <section id="projects" className="bg-page py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Featured"
@@ -69,9 +110,9 @@ export default function Projects() {
           {projectsData.map((project) => (
             <article
               key={project.id}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-800/40 shadow-lg transition-colors hover:border-cyan-500/50"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-lg transition-colors hover:border-accent"
             >
-              <div className="relative aspect-[2/1] overflow-hidden border-b border-slate-700/60 bg-slate-900">
+              <div className="relative aspect-[2/1] overflow-hidden border-b border-line bg-elevated">
                 <Image
                   src={project.image}
                   alt={`${project.name} project screenshot`}
@@ -85,15 +126,15 @@ export default function Projects() {
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-bold text-white">
+                <h3 className="text-xl font-bold text-strong">
                   <Link
                     href={`/project/${project.id}`}
-                    className="transition-colors hover:text-cyan-300"
+                    className="transition-colors hover:text-accent-text"
                   >
                     {project.name}
                   </Link>
                 </h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
                   {project.shortDescription}
                 </p>
 
@@ -104,7 +145,7 @@ export default function Projects() {
                   {project.techStack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md border border-slate-700/70 bg-slate-900/60 px-2 py-1 text-xs text-slate-300"
+                      className="rounded-md border border-line bg-card-strong px-2 py-1 text-xs text-body"
                     >
                       {tech}
                     </li>
@@ -117,7 +158,7 @@ export default function Projects() {
                       href={project.liveLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/20"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-accent-soft-border bg-accent-soft px-3 py-2 text-xs font-semibold text-accent-soft-text transition-colors hover:border-accent"
                     >
                       <ExternalLink size={14} aria-hidden="true" />
                       Live Demo
@@ -126,7 +167,7 @@ export default function Projects() {
                       href={project.githubLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-500/50 hover:text-white"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-card-strong px-3 py-2 text-xs font-semibold text-body transition-colors hover:border-accent hover:text-strong"
                     >
                       <GithubIcon className="h-4 w-4" />
                       GitHub
@@ -140,7 +181,7 @@ export default function Projects() {
                       setActiveProject(project);
                     }}
                     aria-haspopup="dialog"
-                    className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-cyan-300"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-muted transition-colors hover:bg-card-hover hover:text-accent-text"
                   >
                     More details
                     <ArrowRight size={14} aria-hidden="true" />
@@ -154,7 +195,7 @@ export default function Projects() {
 
       {activeProject ? (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-overlay p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setActiveProject(null);
           }}
@@ -164,19 +205,19 @@ export default function Projects() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-line-strong bg-elevated shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setActiveProject(null)}
               aria-label="Close project details"
-              className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-950/80 text-slate-300 backdrop-blur-md transition-colors hover:text-white"
+              className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-elevated/90 text-body backdrop-blur-md transition-colors hover:text-strong"
             >
               <X size={18} aria-hidden="true" />
             </button>
 
             <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
-              <div className="relative aspect-[2/1] border-b border-slate-800 bg-slate-950">
+              <div className="relative aspect-[2/1] border-b border-line bg-elevated">
                 <Image
                   src={activeProject.image}
                   alt={`${activeProject.name} project screenshot`}
@@ -188,26 +229,26 @@ export default function Projects() {
 
               <div className="space-y-6 p-6 sm:p-8">
                 <div>
-                  <span className="text-xs font-semibold tracking-wider text-cyan-400 uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-accent-text uppercase">
                     {activeProject.tag}
                   </span>
                   <h3
                     id="project-modal-title"
-                    className="mt-2 text-2xl font-bold text-white"
+                    className="mt-2 text-2xl font-bold text-strong"
                   >
                     {activeProject.name}
                   </h3>
                 </div>
 
                 <div>
-                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-slate-300 uppercase">
+                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-body uppercase">
                     Technology Stack
                   </h4>
                   <ul className="flex flex-wrap gap-2">
                     {activeProject.techStack.map((tech) => (
                       <li
                         key={tech}
-                        className="rounded-full border border-cyan-800 bg-cyan-950 px-3 py-1 text-xs font-medium text-cyan-300"
+                        className="rounded-full border border-accent-soft-border bg-accent-soft px-3 py-1 text-xs font-medium text-accent-soft-text"
                       >
                         {tech}
                       </li>
@@ -216,19 +257,19 @@ export default function Projects() {
                 </div>
 
                 <div>
-                  <h4 className="mb-1 text-sm font-semibold tracking-wider text-slate-300 uppercase">
+                  <h4 className="mb-1 text-sm font-semibold tracking-wider text-body uppercase">
                     Overview
                   </h4>
-                  <p className="text-sm leading-relaxed text-slate-300">
+                  <p className="text-sm leading-relaxed text-body">
                     {activeProject.fullDescription}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-amber-400 uppercase">
+                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400">
                     Challenges Faced
                   </h4>
-                  <ul className="list-inside list-disc space-y-1 text-sm text-slate-300">
+                  <ul className="list-inside list-disc space-y-1 text-sm text-body">
                     {activeProject.challenges.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -236,22 +277,22 @@ export default function Projects() {
                 </div>
 
                 <div>
-                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-emerald-400 uppercase">
+                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
                     Future Plans
                   </h4>
-                  <ul className="list-inside list-disc space-y-1 text-sm text-slate-300">
+                  <ul className="list-inside list-disc space-y-1 text-sm text-body">
                     {activeProject.futurePlans.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 border-t border-slate-800 pt-5">
+                <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
                   <a
                     href={activeProject.liveLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
                   >
                     <ExternalLink size={15} aria-hidden="true" />
                     Live Demo
@@ -260,14 +301,14 @@ export default function Projects() {
                     href={activeProject.githubLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-cyan-500/50"
+                    className="inline-flex items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2 text-sm font-semibold text-strong transition-colors hover:border-accent"
                   >
                     <GithubIcon className="h-4 w-4" />
                     GitHub
                   </a>
                   <Link
                     href={`/project/${activeProject.id}`}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-cyan-400 hover:text-cyan-300"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-accent-text hover:text-accent-hover"
                   >
                     Full details page
                     <ArrowRight size={14} aria-hidden="true" />

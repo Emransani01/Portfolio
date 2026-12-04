@@ -2,9 +2,8 @@
 
 Personal portfolio of **Emran**, a Full-Stack Web Developer focused on building modern, responsive, and user-friendly web applications.
 
-## 🌐 Live Portfolio
-
-**[Visit My Portfolio](https://portfolio-one-sage-33.vercel.app)**
+- **Live Portfolio:** [portfolio-one-sage-33.vercel.app](https://portfolio-one-sage-33.vercel.app)
+- **GitHub Repository:** [github.com/Emransani01/Portfolio](https://github.com/Emransani01/Portfolio)
 
 ## 📸 Portfolio Screenshot
 
@@ -12,47 +11,53 @@ Personal portfolio of **Emran**, a Full-Stack Web Developer focused on building 
 
 ## 🚀 Tech Stack
 
-- **Framework:** Next.js 16 (App Router, Turbopack, React Compiler)
-- **Frontend:** React 19, TypeScript (Strict Mode)
+- **Framework:** Next.js 16.4.3 (App Router, Turbopack, React Compiler)
+- **Frontend:** React 19, TypeScript (strict mode)
 - **Styling:** Tailwind CSS v4
 - **Icons:** Lucide React
 - **Fonts:** Inter via `next/font`
-- **Backend:** Node.js, Next.js Route Handlers
-- **Email Service:** Resend API
+- **Backend:** Next.js Route Handlers (Node.js runtime)
+- **Email Service:** Resend HTTP API
 - **Deployment:** Vercel
 
 ## ✨ Features
 
-- Modern, responsive portfolio design
-- Single-page layout with anchor-linked sections
-- Dedicated project detail pages
-- Project cards and project details
-- Downloadable resume
-- Contact form with validation
-- Server-side email delivery using Resend
-- Loading, success, and error states for the contact form
-- SEO metadata and Open Graph support
-- Sitemap and robots configuration
+- Modern, responsive portfolio with anchor-linked sections
+- Dark/light theme toggle in both the desktop navigation and mobile menu
+- Theme preference persisted in `localStorage`
+- Automatic system theme support via `prefers-color-scheme` when no preference has been saved
+- Theme applied before first paint to avoid a flash of the wrong theme
+- Responsive navigation with a collapsible mobile menu
+- Project showcase cards with live demo and GitHub links
+- Accessible project details modal with keyboard and focus handling
+- Statically generated project detail pages driven by shared project data
+- Downloadable resume from `/resume.pdf`
+- Contact form with client-side and server-side validation
+- Loading, success, and error states for contact submissions
+- Contact methods including email, phone, and WhatsApp, plus GitHub profile links
+- Resend email delivery with spam protection and a `mailto:` fallback
+- SEO metadata, Open Graph and Twitter cards, sitemap, robots configuration, and a custom 404 page
+- Deployed on Vercel
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
 
-- Node.js
+- Node.js compatible with Next.js 16
 - npm
 
 ### Installation
 
-Clone your GitHub repository:
+Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Emransani01/Portfolio
 ```
 
 Navigate to the project folder:
 
 ```bash
-cd my-portfolio
+cd Portfolio
 ```
 
 Install dependencies:
@@ -74,18 +79,37 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Build the application |
+| `npm run build` | Build the application for production |
 | `npm run start` | Run the production server |
 | `npm run lint` | Run ESLint |
 | `npx tsc --noEmit` | Check TypeScript types |
 
+## ⚙️ Environment Variables
+
+Create a `.env.local` file in the project root and configure the variables below. `.env.local` is ignored by Git; never commit it.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended in production | Public site URL used for metadata, canonical URLs, `sitemap.xml`, and `robots.txt`. If omitted, the site falls back to Vercel's production URL or `http://localhost:3000`. |
+| `RESEND_API_KEY` | Required for contact email delivery | Server-only Resend API key. Never expose it to the client or prefix it with `NEXT_PUBLIC_`. |
+| `CONTACT_TO_EMAIL` | Optional | Address that receives contact messages. Defaults to `emransani01@gmail.com`. |
+| `CONTACT_FROM_EMAIL` | Optional | Sender address verified in Resend. Defaults to `Portfolio Contact <onboarding@resend.dev>`. |
+
+On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is provided automatically and is used as the site URL when `NEXT_PUBLIC_SITE_URL` is not set.
+
+You can use `.env.example` as the starting point for your local configuration.
+
 ## 📂 Project Structure
 
 ```text
-my-portfolio/
+Portfolio/
 ├── public/
 │   ├── images/
-│   │   └── Portfolio.PNG
+│   │   ├── Emran.jpg
+│   │   ├── Portfolio.PNG
+│   │   ├── bazar-dor.png
+│   │   ├── FITLOG.PNG
+│   │   └── Book Vibe.PNG
 │   ├── og.png
 │   └── resume.pdf
 ├── src/
@@ -96,32 +120,56 @@ my-portfolio/
 │   │   ├── project/
 │   │   │   └── [id]/
 │   │   │       └── page.tsx
-│   │   └── page.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
 │   ├── components/
+│   │   ├── ThemeToggle.tsx
+│   │   └── ...
 │   ├── data/
 │   │   └── projectsData.ts
 │   └── lib/
 │       └── site.ts
 ├── .env.example
+├── next.config.ts
 ├── package.json
 └── README.md
 ```
+
+## 🖼️ Project Screenshots
+
+### Bazar Dor
+
+![Bazar Dor project screenshot](./public/images/bazar-dor.png)
+
+### FitLog - Fitness Tracker
+
+![FitLog project screenshot](./public/images/FITLOG.PNG)
+
+### Book Vibe
+
+![Book Vibe project screenshot](./public/images/Book%20Vibe.PNG)
+
+The running app serves these assets from `/images/bazar-dor.png`, `/images/FITLOG.PNG`, and `/images/Book Vibe.PNG`.
 
 ## ✏️ Customization
 
 ### Projects
 
-Add or update projects in `src/data/projectsData.ts`. The project grid, modal, and project detail pages use this data.
+Add or update projects in `src/data/projectsData.ts`. The project grid, modal, project detail pages, and sitemap all use this data.
 
 ### Images
 
-Store your profile photo and project screenshots in:
+Store the profile photo and project screenshots in:
 
 ```text
 public/images/
 ```
 
-The portfolio screenshot is:
+The portfolio screenshot used in this README is:
 
 ```text
 public/images/Portfolio.PNG
@@ -129,15 +177,15 @@ public/images/Portfolio.PNG
 
 ### Resume
 
-Replace `public/resume.pdf` with your updated resume.
+Replace `public/resume.pdf` with an updated resume. The Hero section links to this file.
 
 ### Website URL
 
-Configure `NEXT_PUBLIC_SITE_URL` with your production website URL for canonical URLs and SEO metadata.
+Configure `NEXT_PUBLIC_SITE_URL` with the production website URL for canonical URLs and SEO metadata.
 
 ## 📬 Contact Form Setup
 
-The contact form uses the Resend API through a server-side Next.js route handler.
+The contact form posts JSON to `/api/contact`, a server-side Next.js route handler.
 
 1. Create an account at [Resend](https://resend.com).
 2. Generate an API key.
@@ -145,18 +193,18 @@ The contact form uses the Resend API through a server-side Next.js route handler
 4. Configure the required environment variables.
 5. Verify your sender domain or configure an eligible test sender.
 
-Example `.env.local` configuration:
+The route handler:
 
-```env
-NEXT_PUBLIC_SITE_URL=https://portfolio-one-sage-33.vercel.app
-RESEND_API_KEY=re_your_api_key
-CONTACT_TO_EMAIL=emransani01@gmail.com
-CONTACT_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>
-```
+- Validates the submitted fields.
+- Rejects oversized bodies, invalid JSON, and a filled honeypot field.
+- Limits repeated submissions to 5 requests per 10 minutes per IP address (in memory, per server instance).
+- Sends the message through Resend's HTTP API.
+- Returns `503` with a `not_configured` code when `RESEND_API_KEY` is missing.
+- Returns an error response if Resend rejects the message.
 
-**Security:** Never commit `.env.local` or expose your API keys in your public repository.
+The UI only shows success after a successful response. On failure it displays the error and provides a prefilled `mailto:` link so the visitor can still send the message directly.
 
-Without a valid `RESEND_API_KEY`, the contact form reports that email delivery is unavailable instead of showing a false success message.
+**Security:** Never commit `.env.local` or expose `RESEND_API_KEY` in the repository.
 
 ## 🚀 Deployment
 
@@ -167,13 +215,13 @@ To deploy updates:
 1. Push your changes to GitHub.
 2. Import or connect the repository in Vercel.
 3. Configure the required environment variables.
-4. Deploy your application.
+4. Deploy the application.
 
 ## 🔗 Links
 
 - **Live Portfolio:** [portfolio-one-sage-33.vercel.app](https://portfolio-one-sage-33.vercel.app)
-- **GitHub Repository:** Add your repository URL here.
-- **Email:** emransani01@gmail.com
+- **GitHub Repository:** [github.com/Emransani01/Portfolio](https://github.com/Emransani01/Portfolio)
+- **Email:** [emransani01@gmail.com](mailto:emransani01@gmail.com)
 
 ---
 

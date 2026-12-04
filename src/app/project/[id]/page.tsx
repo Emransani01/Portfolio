@@ -67,30 +67,30 @@ export default async function ProjectDetailsPage({
       <main
         id="main-content"
         tabIndex={-1}
-        className="bg-dark-bg pt-24 pb-20 focus:outline-none sm:pb-24"
+        className="bg-page pt-24 pb-20 focus:outline-none sm:pb-24"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 rounded-lg text-sm font-medium text-slate-400 transition-colors hover:text-cyan-400"
+            className="inline-flex items-center gap-2 rounded-lg text-sm font-medium text-muted transition-colors hover:text-accent-text"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to projects
           </Link>
 
           <header className="mt-6 max-w-3xl">
-            <span className="text-xs font-semibold tracking-wider text-cyan-400 uppercase">
+            <span className="text-xs font-semibold tracking-wider text-accent-text uppercase">
               {project.tag}
             </span>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-strong sm:text-4xl lg:text-5xl">
               {project.name}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-body sm:text-lg">
               {project.shortDescription}
             </p>
           </header>
 
-          <div className="relative mt-8 aspect-[2/1] overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900">
+          <div className="relative mt-8 aspect-[2/1] overflow-hidden rounded-2xl border border-line bg-elevated">
             <Image
               src={project.image}
               alt={`${project.name} project screenshot`}
@@ -105,7 +105,7 @@ export default async function ProjectDetailsPage({
               href={project.liveLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
             >
               <ExternalLink size={16} aria-hidden="true" />
               Live Demo
@@ -114,23 +114,23 @@ export default async function ProjectDetailsPage({
               href={project.githubLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-cyan-500/50"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2.5 text-sm font-semibold text-strong transition-colors hover:border-accent"
             >
               <GithubIcon className="h-4 w-4" />
               Client Repository
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-10 border-t border-slate-800 pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-10 grid grid-cols-1 gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-10 lg:col-span-8">
               <section aria-labelledby="overview-heading">
                 <h2
                   id="overview-heading"
-                  className="text-lg font-bold text-white"
+                  className="text-lg font-bold text-strong"
                 >
                   Overview
                 </h2>
-                <p className="mt-3 leading-relaxed text-slate-300">
+                <p className="mt-3 leading-relaxed text-body">
                   {project.fullDescription}
                 </p>
               </section>
@@ -138,11 +138,11 @@ export default async function ProjectDetailsPage({
               <section aria-labelledby="challenges-heading">
                 <h2
                   id="challenges-heading"
-                  className="text-lg font-bold text-white"
+                  className="text-lg font-bold text-strong"
                 >
                   Challenges Faced
                 </h2>
-                <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-slate-300">
+                <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-body">
                   {project.challenges.map((challenge) => (
                     <li key={challenge}>{challenge}</li>
                   ))}
@@ -152,11 +152,11 @@ export default async function ProjectDetailsPage({
               <section aria-labelledby="future-plans-heading">
                 <h2
                   id="future-plans-heading"
-                  className="text-lg font-bold text-white"
+                  className="text-lg font-bold text-strong"
                 >
                   Future Plans
                 </h2>
-                <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-slate-300">
+                <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-body">
                   {project.futurePlans.map((plan) => (
                     <li key={plan}>{plan}</li>
                   ))}
@@ -165,15 +165,15 @@ export default async function ProjectDetailsPage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="rounded-2xl border border-slate-700/60 bg-slate-800/40 p-6">
-                <h2 className="text-sm font-semibold tracking-wider text-slate-300 uppercase">
+              <div className="rounded-2xl border border-line bg-card p-6">
+                <h2 className="text-sm font-semibold tracking-wider text-body uppercase">
                   Technology Stack
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-full border border-cyan-800 bg-cyan-950 px-3 py-1 text-xs font-medium text-cyan-300"
+                      className="rounded-full border border-accent-soft-border bg-accent-soft px-3 py-1 text-xs font-medium text-accent-soft-text"
                     >
                       {tech}
                     </li>

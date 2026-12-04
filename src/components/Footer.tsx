@@ -33,18 +33,18 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-slate-950">
+    <footer className="border-t border-line bg-footer">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:text-left">
           <div className="max-w-sm">
             <Link
               href="/#home"
-              className="inline-block rounded-md text-xl font-bold tracking-wider text-white"
+              className="inline-block rounded-md text-xl font-bold tracking-wider text-strong"
             >
-              <span className="text-cyan-400">&lt;</span>Developer
-              <span className="text-cyan-400">/&gt;</span>
+              <span className="text-accent-text">&lt;</span>Developer
+              <span className="text-accent-text">/&gt;</span>
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Full-stack web developer focused on Next.js, React, TypeScript, and
               the MERN stack.
             </p>
@@ -52,13 +52,13 @@ export default function Footer() {
 
           <nav
             aria-label="Footer"
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-slate-400"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted"
           >
             {footerLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-cyan-400"
+                className="transition-colors hover:text-accent-text"
               >
                 {link.label}
               </Link>
@@ -75,7 +75,7 @@ export default function Footer() {
                   target={social.external ? "_blank" : undefined}
                   rel={social.external ? "noreferrer" : undefined}
                   aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-400"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-card-strong text-body transition-colors hover:border-accent hover:text-accent-text"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
@@ -84,18 +84,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 sm:flex-row">
-          <p className="text-sm text-slate-400">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 sm:flex-row">
+          <p className="text-sm text-muted">
             © {new Date().getFullYear()} Emran. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <p className="text-xs text-slate-400">
-              Built with Next.js &amp; Tailwind CSS
-            </p>
+            <p className="text-xs text-muted">Built with Next.js &amp; Tailwind CSS</p>
             <Link
               href="/#home"
               aria-label="Back to top"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 text-slate-400 transition-colors hover:border-cyan-500/50 hover:text-cyan-400"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong text-muted transition-colors hover:border-accent hover:text-accent-text"
             >
               <ArrowUp size={16} aria-hidden="true" />
             </Link>
