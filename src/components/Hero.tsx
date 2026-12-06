@@ -1,12 +1,18 @@
 import Image from "next/image";
 import { ArrowRight, Download, Mail } from "lucide-react";
-import { GithubIcon, WhatsappIcon } from "@/components/BrandIcons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/BrandIcons";
 
 const socials = [
   {
     label: "GitHub profile",
     href: "https://github.com/Emransani01",
     icon: GithubIcon,
+    external: true,
+  },
+  {
+    label: "LinkedIn profile",
+    href: "https://www.linkedin.com/in/emran-hossain-e1/",
+    icon: LinkedinIcon,
     external: true,
   },
   {

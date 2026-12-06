@@ -14,24 +14,20 @@ const inter = Inter({
  * very first frame. Kept tiny and dependency-free to avoid a flash.
  */
 const themeInitScript = `(function () {
-  var theme = "light";
+  var theme = "dark";
   try {
     var stored = window.localStorage.getItem("theme");
     if (stored === "dark" || stored === "light") {
       theme = stored;
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      theme = "dark";
     }
-  } catch (error) {
-    try {
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        theme = "dark";
-      }
-    } catch (ignored) {}
-  }
+  } catch (error) {}
   var root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.style.colorScheme = theme;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
+  }
 })();`;
 
 export const metadata: Metadata = {
@@ -90,10 +86,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
-  ],
+  themeColor: "#0b1120",
 };
 
 export default function RootLayout({

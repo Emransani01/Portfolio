@@ -1,5 +1,5 @@
 import { Mail, Phone } from "lucide-react";
-import { WhatsappIcon } from "@/components/BrandIcons";
+import { LinkedinIcon, WhatsappIcon } from "@/components/BrandIcons";
 import ContactForm from "@/components/ContactForm";
 import SectionHeading from "@/components/SectionHeading";
 
@@ -18,6 +18,14 @@ const contactLinks = [
     href: "tel:+8801818779371",
     icon: Phone,
     external: false,
+    tone: "border-line-strong bg-card-strong text-body",
+  },
+  {
+    label: "LinkedIn",
+    value: "Connect on LinkedIn",
+    href: "https://www.linkedin.com/in/emran-hossain-e1/",
+    icon: LinkedinIcon,
+    external: true,
     tone: "border-line-strong bg-card-strong text-body",
   },
   {

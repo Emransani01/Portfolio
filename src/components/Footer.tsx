@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { ArrowUp, Mail } from "lucide-react";
-import { GithubIcon, WhatsappIcon } from "@/components/BrandIcons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/BrandIcons";
 
 const socials = [
   {
     label: "GitHub profile",
     href: "https://github.com/Emransani01",
     icon: GithubIcon,
+    external: true,
+  },
+  {
+    label: "LinkedIn profile",
+    href: "https://www.linkedin.com/in/emran-hossain-e1/",
+    icon: LinkedinIcon,
     external: true,
   },
   {
@@ -93,7 +99,7 @@ export default function Footer() {
             <Link
               href="/#home"
               aria-label="Back to top"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong text-muted transition-colors hover:border-accent hover:text-accent-text"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line-strong text-muted transition-colors hover:border-accent hover:text-accent-text"
             >
               <ArrowUp size={16} aria-hidden="true" />
             </Link>

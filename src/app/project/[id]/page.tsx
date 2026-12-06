@@ -16,6 +16,8 @@ export function generateStaticParams() {
   return projectsData.map((project) => ({ id: project.id }));
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
@@ -117,8 +119,19 @@ export default async function ProjectDetailsPage({
               className="inline-flex items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2.5 text-sm font-semibold text-strong transition-colors hover:border-accent"
             >
               <GithubIcon className="h-4 w-4" />
-              Client Repository
+              {project.backendLink ? "Client Repository" : "GitHub Repository"}
             </a>
+            {project.backendLink ? (
+              <a
+                href={project.backendLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2.5 text-sm font-semibold text-strong transition-colors hover:border-accent"
+              >
+                <GithubIcon className="h-4 w-4" />
+                Server Repository
+              </a>
+            ) : null}
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12">
@@ -135,33 +148,37 @@ export default async function ProjectDetailsPage({
                 </p>
               </section>
 
-              <section aria-labelledby="challenges-heading">
-                <h2
-                  id="challenges-heading"
-                  className="text-lg font-bold text-strong"
-                >
-                  Challenges Faced
-                </h2>
-                <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-body">
-                  {project.challenges.map((challenge) => (
-                    <li key={challenge}>{challenge}</li>
-                  ))}
-                </ul>
-              </section>
+              {project.challenges?.length ? (
+                <section aria-labelledby="challenges-heading">
+                  <h2
+                    id="challenges-heading"
+                    className="text-lg font-bold text-strong"
+                  >
+                    Challenges Faced
+                  </h2>
+                  <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-body">
+                    {project.challenges.map((challenge) => (
+                      <li key={challenge}>{challenge}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
-              <section aria-labelledby="future-plans-heading">
-                <h2
-                  id="future-plans-heading"
-                  className="text-lg font-bold text-strong"
-                >
-                  Future Plans
-                </h2>
-                <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-body">
-                  {project.futurePlans.map((plan) => (
-                    <li key={plan}>{plan}</li>
-                  ))}
-                </ul>
-              </section>
+              {project.futurePlans?.length ? (
+                <section aria-labelledby="future-plans-heading">
+                  <h2
+                    id="future-plans-heading"
+                    className="text-lg font-bold text-strong"
+                  >
+                    Future Plans
+                  </h2>
+                  <ul className="mt-3 list-inside list-disc space-y-2 leading-relaxed text-body">
+                    {project.futurePlans.map((plan) => (
+                      <li key={plan}>{plan}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
             </div>
 
             <aside className="lg:col-span-4">

@@ -11,34 +11,24 @@ type TimelineItem = {
 
 const education: TimelineItem[] = [
   {
-    period: "2012-2016",
-    title: "Diploma in Mechanical Engineering ",
-    subtitle: "City Polytechnic Institute, Khulna. ",
-    detail: "Major in Software Development & Data Structures.",
+    period: "2012–2016",
+    title: "Diploma in Mechanical Engineering",
+    subtitle: "City Polytechnic Institute, Khulna",
   },
   {
-    period: "2010 - 2011",
-    title: "Secondary School Certificate (SSC) ",
+    period: "2010–2011",
+    title: "Secondary School Certificate (SSC)",
     subtitle: "Science Group | GPA: 4.44 / 5.00",
-    detail: "Sha-eedSohrawardi High School,Khulna ",
+    detail: "Shaheed Sohrawardi High School, Khulna",
   },
 ];
 
-const experience: TimelineItem[] = [
+const development: TimelineItem[] = [
   {
-    period: "2024 - Present",
-    title: "Full Stack Web Development Learner",
-    subtitle: "Self-Directed & Intensive Training (6 Months)",
-    detail:
-      "Built over 10 real-world projects covering the complete full-stack workflow, Better Auth security, database modeling, and cloud deployments.",
+    period: "In Progress",
+    title: "Full-Stack Web Development",
+    subtitle: "Programming Hero",
     current: true,
-  },
-  {
-    period: "2024",
-    title: "Open Source Contributor",
-    subtitle: "GitHub Community",
-    detail:
-      "Created reusable Next.js UI components and fixed documentation issues in beginner-friendly repositories.",
   },
 ];
 
@@ -99,8 +89,9 @@ export default function Education() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Qualification &"
-          accent="Experience"
-          subtitle="My academic background and professional learning timeline."
+          accent="Professional Development"
+          subtitle="My academic background and professional development timeline."
+          wide
         />
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
@@ -110,8 +101,8 @@ export default function Education() {
             icon={GraduationCap}
           />
           <Timeline
-            items={experience}
-            title="Experience & Training"
+            items={development}
+            title="Professional Development"
             icon={Briefcase}
           />
         </div>

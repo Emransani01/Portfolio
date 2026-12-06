@@ -18,7 +18,7 @@ The git repo lives in this directory (the workspace root above it is not a repo)
 
 ## Stack
 
-- Next.js 16.4.3 — App Router, Turbopack, React Compiler enabled
+- Next.js 16.5.0 — App Router, Turbopack, React Compiler enabled
 - React 19.3
 - TypeScript (strict), path alias `@/*` → `src/*`
 - Tailwind CSS v4 via `@tailwindcss/turbopack` (no `tailwind.config.*`; theme
@@ -45,14 +45,14 @@ environment-only; see `.env.example` and the contact form section below.
 
 | Path | Purpose |
 | --- | --- |
-| `src/app/layout.tsx` | Root layout, `metadata`/`viewport`, skip link, `<html>`/`<body>` classes |
+| `src/app/layout.tsx` | Root layout, `metadata`/`viewport` (single `themeColor`), inline `theme-init` script, skip link, `<html>`/`<body>` classes |
 | `src/app/page.tsx` | Home page; composes the section components in order |
 | `src/app/project/[id]/page.tsx` | Project detail page (note: folder is singular `project`) |
 | `src/app/not-found.tsx` | Branded 404 with navbar/footer and links home/projects |
 | `src/app/api/contact/route.ts` | Node.js route handler that validates and emails contact submissions via Resend |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Generated `robots.txt` and `sitemap.xml` |
 | `src/lib/site.ts` | Normalized site URL, site name, description shared by metadata, sitemap, robots |
-| `src/app/globals.css` | Tailwind import, `@theme` tokens (`--color-dark-bg`, `--font-sans`), scroll margin, focus styles, reduced motion, scrollbar, `gradient-text` utility |
+| `src/app/globals.css` | Tailwind import, light/dark `--theme-*` variables mapped to `@theme` colors (`bg-page`, `text-strong`, `border-line`, …), `@custom-variant dark`, scroll margin, focus styles, reduced motion, scrollbar, `gradient-text` utility |
 | `src/components/*.tsx` | One component per section (Navbar, Hero, About, Skills, Education, Projects, Contact, Footer) |
 | `src/components/SectionHeading.tsx` | Shared section title + accent word + underline bar |
 | `src/components/BrandIcons.tsx` | Inline GitHub / LinkedIn / X / Facebook / WhatsApp SVGs (`lucide-react` v1 has no brand icons) |
@@ -72,19 +72,28 @@ environment-only; see `.env.example` and the contact form section below.
   data in `src/data`.
 - Import with the `@/` alias (`@/components/...`, `@/data/...`).
 - **Tailwind utilities only.** No CSS modules, styled-components, or per-component
-  CSS. Design system (cyan on navy):
-  - base surface `bg-dark-bg` (`#0b1120`), cards `bg-slate-800/50`–`/60`
-    with `border-slate-700/60`, section bands `bg-slate-900/50` +
-    `border-y border-slate-800/80`
-  - accent `cyan-400` for text/icons, `cyan-500` for solid buttons and bars
-  - body copy `text-slate-300`/`slate-400`, headings `text-white`
-  - radii are generous (`rounded-xl`/`rounded-2xl`), hover states shift borders
-    to `border-cyan-500/50` instead of adding large animations
+  CSS. Colors come from semantic tokens defined in `globals.css`, never raw
+  `slate-*`/`cyan-*` for surfaces or text:
+  - surfaces `bg-page`, section bands `bg-band` with `border-y border-line`,
+    cards `bg-card`/`bg-card-strong`, inputs `bg-input`
+  - text `text-strong` (headings), `text-body` (copy), `text-muted` (secondary)
+  - borders `border-line` (decorative), `border-line-strong`, and
+    `border-input-border` for form controls (kept at 3:1+ against `bg-input`);
+    hover states shift decorative borders to `border-accent`
+  - accent `text-accent-text` for text/icons, `bg-accent` + `text-on-accent` for
+    solid buttons and bars
+  - radii are generous (`rounded-xl`/`rounded-2xl`); no large animations
   - gradients use Tailwind v4 syntax: `bg-linear-to-r`, `bg-linear-to-tr`
+- Theme: `data-theme` on `<html>` is `dark` on a first visit (regardless of OS
+  preference) and `light` when chosen. `layout.tsx` inlines the `theme-init`
+  script in `<head>` before paint; `ThemeToggle.tsx` persists the choice in
+  `localStorage` (`theme`) and keeps `meta[name="theme-color"]` in sync. Use the
+  `dark:` variant (wired to `[data-theme="dark"]`) only for one-off contrast
+  fixes such as amber/emerald headings.
 - Section pattern: `<section id="...">` → `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`
   → `<SectionHeading title="About" accent="Me" subtitle="..." />` (renders the
-  centered `h2` with a cyan word and a cyan bar). Alternate the page background
-  between `bg-dark-bg` and `bg-slate-900/50` bands.
+  centered `h2` with an accent word and an accent bar). Alternate the page
+  background between `bg-page` and `bg-band`.
 - Section IDs are `home`, `about`, `skills`, `qualification`, `projects`,
   `contact`. Navbar and Footer links are **root-relative** (`/#projects`) so they
   also work from `/project/[id]`. Gotcha: `next/link` with a hash-only href
@@ -157,7 +166,9 @@ into a client component. Rate limiting is per server instance; use a shared stor
 
 **New project:** append an entry to `projectsData` in `src/data/projectsData.ts`
 (`id` is the URL slug, `tag` is the badge shown on the card) and add its
-screenshot to `public/images/`. The grid, the modal, the detail page, and
+screenshot to `public/images/`. Set `backendLink` when the project has a separate
+server repository. `challenges` and `futurePlans` are optional, and their
+sections are hidden when omitted. The grid, the modal, the detail page, and
 `sitemap.xml` all read from that array — no other wiring needed.
 
 **New section:** create `src/components/<Name>.tsx`, give it a `<section id>`,
@@ -171,9 +182,13 @@ and render it in `src/app/page.tsx` in the desired position.
   `VERCEL_PROJECT_PRODUCTION_URL` is used automatically on Vercel.
 - `RESEND_API_KEY` and a verified sender are required for the contact form to
   actually deliver mail. Without them it fails honestly with a `mailto:` fallback.
-- LinkedIn and X profile URLs are not known, so those placeholder links were
-  removed rather than guessed. Add them to `Hero.tsx`/`Footer.tsx` if desired.
+- LinkedIn is linked from Hero, Contact and Footer
+  (`https://www.linkedin.com/in/emran-hossain-e1/`); the X placeholder was
+  removed because that profile URL is not known.
+- Unknown `/project/<id>` requests are handled by `dynamicParams = false` in the
+  detail route, so they return the prerendered 404 document (with the layout's
+  `theme-init` script) instead of Next's client-rendered error shell. Keep the
+  project list static; a dynamic segment would reintroduce the theme-less shell.
 - `public/images/Emran.jpg` is ~2.1 MB; `next/image` serves optimized variants,
   but the source could still be compressed.
-
 

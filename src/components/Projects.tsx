@@ -76,12 +76,19 @@ export default function Projects() {
     };
 
     const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
 
       for (const { element, wasInert, ariaHidden } of hiddenBackground) {
         if (!wasInert) element.removeAttribute("inert");
@@ -103,7 +110,7 @@ export default function Projects() {
         <SectionHeading
           title="Featured"
           accent="Projects"
-          subtitle="Three full-stack applications I have built while developing my skills."
+          subtitle="Five selected projects spanning full-stack platforms and React front-ends."
         />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -117,10 +124,10 @@ export default function Projects() {
                   src={project.image}
                   alt={`${project.name} project screenshot`}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute top-3 right-3 rounded-md border border-slate-700 bg-slate-950/80 px-2.5 py-1 text-xs font-medium text-cyan-300 backdrop-blur-md">
+                <span className="absolute top-3 right-3 rounded-md border border-accent-soft-border bg-elevated/95 px-2.5 py-1 text-xs font-medium text-accent-text backdrop-blur-md">
                   {project.tag}
                 </span>
               </div>
@@ -158,7 +165,7 @@ export default function Projects() {
                       href={project.liveLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-accent-soft-border bg-accent-soft px-3 py-2 text-xs font-semibold text-accent-soft-text transition-colors hover:border-accent"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-accent-soft-border bg-accent-soft px-3 py-2 text-xs font-semibold text-accent-soft-text transition-colors hover:border-accent"
                     >
                       <ExternalLink size={14} aria-hidden="true" />
                       Live Demo
@@ -167,12 +174,26 @@ export default function Projects() {
                       href={project.githubLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-card-strong px-3 py-2 text-xs font-semibold text-body transition-colors hover:border-accent hover:text-strong"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-card-strong px-3 py-2 text-xs font-semibold text-body transition-colors hover:border-accent hover:text-strong"
                     >
                       <GithubIcon className="h-4 w-4" />
-                      GitHub
+                      {project.backendLink
+                        ? "Client Repository"
+                        : "GitHub Repository"}
                     </a>
                   </div>
+
+                  {project.backendLink ? (
+                    <a
+                      href={project.backendLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-line bg-card-strong px-3 py-2 text-xs font-semibold text-body transition-colors hover:border-accent hover:text-strong"
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                      Server Repository
+                    </a>
+                  ) : null}
 
                   <button
                     type="button"
@@ -181,7 +202,13 @@ export default function Projects() {
                       setActiveProject(project);
                     }}
                     aria-haspopup="dialog"
-                    className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-muted transition-colors hover:bg-card-hover hover:text-accent-text"
+                    aria-expanded={activeProject?.id === project.id}
+                    aria-controls={
+                      activeProject?.id === project.id
+                        ? "project-dialog"
+                        : undefined
+                    }
+                    className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-muted transition-colors hover:bg-card-hover hover:text-accent-text"
                   >
                     More details
                     <ArrowRight size={14} aria-hidden="true" />
@@ -202,6 +229,7 @@ export default function Projects() {
         >
           <div
             ref={dialogRef}
+            id="project-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -211,7 +239,7 @@ export default function Projects() {
               type="button"
               onClick={() => setActiveProject(null)}
               aria-label="Close project details"
-              className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-elevated/90 text-body backdrop-blur-md transition-colors hover:text-strong"
+              className="absolute top-3 right-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-elevated/90 text-body backdrop-blur-md transition-colors hover:text-strong"
             >
               <X size={18} aria-hidden="true" />
             </button>
@@ -265,34 +293,38 @@ export default function Projects() {
                   </p>
                 </div>
 
-                <div>
-                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400">
-                    Challenges Faced
-                  </h4>
-                  <ul className="list-inside list-disc space-y-1 text-sm text-body">
-                    {activeProject.challenges.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
+                {activeProject.challenges?.length ? (
+                  <div>
+                    <h4 className="mb-2 text-sm font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-400">
+                      Challenges Faced
+                    </h4>
+                    <ul className="list-inside list-disc space-y-1 text-sm text-body">
+                      {activeProject.challenges.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
-                <div>
-                  <h4 className="mb-2 text-sm font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-                    Future Plans
-                  </h4>
-                  <ul className="list-inside list-disc space-y-1 text-sm text-body">
-                    {activeProject.futurePlans.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
+                {activeProject.futurePlans?.length ? (
+                  <div>
+                    <h4 className="mb-2 text-sm font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
+                      Future Plans
+                    </h4>
+                    <ul className="list-inside list-disc space-y-1 text-sm text-body">
+                      {activeProject.futurePlans.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
                   <a
                     href={activeProject.liveLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
                   >
                     <ExternalLink size={15} aria-hidden="true" />
                     Live Demo
@@ -301,11 +333,24 @@ export default function Projects() {
                     href={activeProject.githubLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2 text-sm font-semibold text-strong transition-colors hover:border-accent"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2 text-sm font-semibold text-strong transition-colors hover:border-accent"
                   >
                     <GithubIcon className="h-4 w-4" />
-                    GitHub
+                    {activeProject.backendLink
+                      ? "Client Repository"
+                      : "GitHub Repository"}
                   </a>
+                  {activeProject.backendLink ? (
+                    <a
+                      href={activeProject.backendLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-card-strong px-4 py-2 text-sm font-semibold text-strong transition-colors hover:border-accent"
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                      Server Repository
+                    </a>
+                  ) : null}
                   <Link
                     href={`/project/${activeProject.id}`}
                     className="inline-flex items-center gap-1 text-sm font-medium text-accent-text hover:text-accent-hover"

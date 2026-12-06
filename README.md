@@ -11,7 +11,7 @@ Personal portfolio of **Emran**, a Full-Stack Web Developer focused on building 
 
 ## 🚀 Tech Stack
 
-- **Framework:** Next.js 16.4.3 (App Router, Turbopack, React Compiler)
+- **Framework:** Next.js 16.5.0 (App Router, Turbopack, React Compiler)
 - **Frontend:** React 19, TypeScript (strict mode)
 - **Styling:** Tailwind CSS v4
 - **Icons:** Lucide React

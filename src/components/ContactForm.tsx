@@ -70,8 +70,8 @@ function validate(values: FormValues): FormErrors {
 function fieldClasses(hasError: boolean) {
   return `w-full rounded-xl border bg-input px-4 py-3 text-strong placeholder:text-muted transition-colors ${
     hasError
-      ? "border-danger-border focus:border-danger"
-      : "border-line-strong focus:border-accent"
+      ? "border-danger focus:border-danger"
+      : "border-input-border focus:border-accent"
   }`;
 }
 
